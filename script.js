@@ -43,6 +43,7 @@ function createRowSecret(event) {
 
 
 function buildBoard() {
+  FINISH = false;
   const board = document.getElementById("board");
   board.innerHTML = "";
   for (let r = 0; r < MAX_ROUNDS; r++) {
