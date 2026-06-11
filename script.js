@@ -5,6 +5,7 @@ const MAX_ROUNDS = 12;
 let FINISH = false;
 let activeInput = null; // Speichert das aktuell angetippte Feld
 const secretResulat = [];
+let level = 1;
 
 function genColor() {
   secretResulat.length = 0;
@@ -65,7 +66,8 @@ function buildBoard() {
     btn.textContent = "✅ Prüfen";
     btn.disabled = (r !== 0);
     btn.addEventListener('click', checkInput);
-    btn.addEventListener('click', prepareNextRow);
+    // wird zu checkInput verschoben
+    //btn.addEventListener('click', prepareNextRow);
     row.appendChild(btn);
 
     const result = document.createElement("span");
@@ -93,12 +95,32 @@ function checkInput(event) {
   //event.target ist das eigentliche HTML-Element, das den Klick abbekommen hat (in meinem Fall der Button).
   const el = event.target;
   el.disabled = true;
-
   let div = el.parentElement;
   let arrInputs = div.getElementsByClassName("game-input");
   const currentRowArray = [];
   let exact = 0;
   let near = 0;
+
+   // LEVEL 2
+  if (level === 2) {
+    // Es darf keine gleiche Farbe vorkommen
+    let rowArray = Array.from(arrInputs).map(input => input.value);
+    
+    // Schleife mit let i und rowArray
+    for (let i = 0; i < rowArray.length; i++) {
+      // Wir prüfen im Rest des Arrays (slice(i + 1))
+      if(rowArray.includes('')){
+        alert("Alle Felder sollen ausgewählt sein!");
+        el.disabled = false; // WICHTIG: Button wieder freigeben!
+        return;
+      }
+      if (rowArray.slice(i + 1).includes(rowArray[i])) {
+        alert("Geht nicht, gleiche Farbe!");
+        el.disabled = false; // WICHTIG: Button wieder freigeben!
+        return;
+      }
+    }
+  }
   for (let i = 0; i < arrInputs.length; i++) {
 
     currentRowArray.push(arrInputs[i].value);
@@ -111,13 +133,33 @@ function checkInput(event) {
     }
     arrInputs[i].disabled = true;
   }
-  let span = div.querySelector("span");
-  span.innerHTML = "exact " + exact + " near " + near;
+  setFeedbackDOM(exact,near,div);
+  
   if (exact === secretResulat.length) {
     FINISH = true;
     alert("🎉 YAY! Du hast den Code geknackt! 🏆");
+    const winnerImage = document.getElementById("winner-img");
+    winnerImage.classList.remove("hidden");
+    level++;
+  } else {
+    prepareNextRow(event);
   }
 
+}
+function setFeedbackDOM(exact, near, div) {
+  const box = div.querySelector('.result');
+  box.classList.add('feedback-box');
+  for(let i = 0; i< exact; i++){
+    const circle = document.createElement('div');
+    circle.classList.add('hint','black');
+    box.appendChild(circle);
+  }
+  for(let i = 0; i< near; i++){
+    const circle = document.createElement('div');
+    circle.classList.add('hint','white');
+    box.appendChild(circle);
+  }
+  
 }
 
 function prepareNextRow(event) {
@@ -184,9 +226,11 @@ function initPlay() {
   row.innerHTML = "";
   genColor()
   buildBoard();
+  document.getElementById("winner-img").classList.add("hidden");
 }
 
 // Prüfen, ob der Browser Service Worker überhaupt unterstützt
+/*
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
@@ -198,5 +242,6 @@ if ('serviceWorker' in navigator) {
       });
   });
 }
+  */
 
 

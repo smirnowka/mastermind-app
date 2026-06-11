@@ -128,6 +128,15 @@ button {
     color: #333;
 }
 
+#winner-img {
+    /* Macht das Bild responsiv */
+    max-width: 100%; 
+    height: auto;    /* Behält das ursprüngliche Seitenverhältnis bei */
+    
+    /* Begrenzt die maximale Größe auf großen Bildschirmen (Wert nach Wunsch anpassen) */
+    width: 300px;    
+}
+
 /* =========================================
    Handy-Ansicht (Responsive Design)
    Greift nur bei Bildschirmen, die schmaler als 600px sind
@@ -165,4 +174,35 @@ button {
         /* Etwas größere Farben im Auswahlmenü */
         height: 50px;
     }
+    #winner-img {
+        /* Auf dem Handy soll das Bild vielleicht kleiner sein */
+        width: 150px; 
+    }
+}
+
+.feedback-box {
+ display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Erzeugt ein 2x2 Raster */
+  gap: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 4px;
+
+}
+
+/* Die kleinen Feedback-Kreise */
+.hint {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  border: 1px solid #ccc; /* Damit man weiße Kreise gut sieht */
+}
+
+.hint.black {
+  background-color: #222;
+}
+
+.hint.white {
+  background-color: #fff;
 }
